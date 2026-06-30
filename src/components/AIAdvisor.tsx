@@ -20,6 +20,7 @@ export default function AIAdvisor() {
   ]);
   const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef<HTMLDivElement>(null);
+  const messageIdCounterRef = useRef(0);
 
   const sampleQuestions = [
     {
@@ -40,8 +41,10 @@ export default function AIAdvisor() {
     if (isTyping) return;
     
     // Add user message
-    const userMsgId = Math.random().toString();
-    const botMsgId = Math.random().toString();
+    messageIdCounterRef.current += 1;
+    const userMsgId = `msg-${messageIdCounterRef.current}`;
+    messageIdCounterRef.current += 1;
+    const botMsgId = `msg-${messageIdCounterRef.current}`;
     
     setMessages((prev) => [
       ...prev,
@@ -102,7 +105,7 @@ export default function AIAdvisor() {
                   className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-primary/30 text-left transition-all duration-200 focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed group"
                 >
                   <span className="font-sans font-semibold text-[14px] text-slate-200 group-hover:text-white">
-                    "{sq.question}"
+                    &ldquo;{sq.question}&rdquo;
                   </span>
                   <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200" />
                 </button>

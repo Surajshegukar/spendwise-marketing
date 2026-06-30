@@ -121,7 +121,7 @@ function TestimonialCard({ test }: { test: TestimonialItem }) {
 
         {/* Review Text */}
         <p className="font-sans text-xs text-gray-muted leading-relaxed font-medium">
-          "{test.text}"
+          &ldquo;{test.text}&rdquo;
         </p>
       </div>
 

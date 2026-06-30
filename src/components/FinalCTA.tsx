@@ -105,7 +105,7 @@ export default function FinalCTA() {
                 <div className="flex flex-col text-[7px] text-slate-300">
                   <span className="font-bold text-white">AI Suggestion</span>
                   <p className="mt-0.5 leading-relaxed">
-                    \"You saved an extra $250 by cutting down unused streaming trials. Ready to move to your Hawaii Vault?\"
+                    &ldquo;You saved an extra $250 by cutting down unused streaming trials. Ready to move to your Hawaii Vault?&rdquo;
                   </p>
                 </div>
               </div>

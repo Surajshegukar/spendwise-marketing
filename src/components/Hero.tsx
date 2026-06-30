@@ -281,7 +281,7 @@ export default function Hero() {
                 <div className="flex flex-col">
                   <span className="text-[10px] font-bold text-dark">SpendWise AI Insight</span>
                   <p className="text-[9px] text-slate-700 leading-normal mt-0.5">
-                    "You've spent 12% less on dining out compared to last week. You're on track to save an extra $120!"
+                    {"\"You've spent 12% less on dining out compared to last week. You're on track to save an extra $120!\""}
                   </p>
                 </div>
               </div>
