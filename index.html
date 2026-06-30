@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpendWise — Take Control of Your Future</title>
+  <meta name="description" content="Track expenses, get AI-powered insights, set budgets, and achieve your financial goals effortlessly with SpendWise." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#ffd634',
+            'primary-dark': '#e6be1e',
+            surface:   '#ffffff',
+            'surface-2': '#f8f9fa',
+            'surface-3': '#f1f3f5',
+            border:    '#e5e7eb',
+            'text-main':  '#1f2937',
+            'text-muted': '#6b7280',
+            'text-dim':   '#9ca3af',
+            green:     '#16a34a',
+            red:       '#dc2626',
+            indigo:    '#6366f1',
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: {
+            'primary-sm': '0 0 16px rgba(255,214,52,0.35)',
+            'primary-md': '0 0 32px rgba(255,214,52,0.4)',
+            'card': '0 2px 16px rgba(0,0,0,0.07)',
+            'card-hover': '0 8px 32px rgba(0,0,0,0.10)',
+          },
+          animation: {
+            'blob-drift': 'blobDrift 12s ease-in-out infinite alternate',
+            'blob-drift-rev': 'blobDrift 15s ease-in-out infinite alternate-reverse',
+            'marquee': 'marquee 32s linear infinite',
+            'pulse-dot': 'pulseDot 2s infinite',
+            'scroll-pulse': 'scrollPulse 2s ease-in-out infinite',
+            'float': 'float 3.5s ease-in-out infinite',
+          },
+          keyframes: {
+            blobDrift: { '0%': { transform: 'translate(0,0) scale(1)' }, '100%': { transform: 'translate(40px,40px) scale(1.1)' } },
+            marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+            pulseDot: { '0%,100%': { opacity: '1', transform: 'scale(1)' }, '50%': { opacity: '0.4', transform: 'scale(1.5)' } },
+            scrollPulse: { '0%,100%': { opacity: '0.3', transform: 'scaleY(1)' }, '50%': { opacity: '1', transform: 'scaleY(1.2)' } },
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },
+          },
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-surface text-text-main font-sans antialiased overflow-x-hidden">
+
+  <!-- ═══════════════════════════════════════ NAV -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 flex items-center gap-8">
+
+      <a href="#" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-text-main shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-primary-sm">
+          <svg class="w-5 h-5 text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+        </span>
+        SpendWise
+      </a>
+
+      <ul id="nav-links" class="hidden md:flex list-none gap-8 ml-auto">
+        <li><a href="#features"    class="nav-link text-sm font-medium text-text-muted hover:text-text-main transition-colors">Features</a></li>
+        <li><a href="#how-it-works" class="nav-link text-sm font-medium text-text-muted hover:text-text-main transition-colors">How It Works</a></li>
+        <li><a href="#testimonials" class="nav-link text-sm font-medium text-text-muted hover:text-text-main transition-colors">Reviews</a></li>
+        <li><a href="#pricing"     class="nav-link text-sm font-medium text-text-muted hover:text-text-main transition-colors">Pricing</a></li>
+      </ul>
+
+      <a href="#download" class="hidden md:inline-flex ml-6 items-center gap-2 bg-primary hover:bg-primary-dark text-gray-900 font-bold text-sm px-5 py-2.5 rounded-xl shadow-primary-sm hover:shadow-primary-md transition-all duration-200 hover:-translate-y-px">
+        Download Free
+      </a>
+
+      <button id="menu-toggle" class="md:hidden ml-auto flex flex-col gap-1.5 p-1" aria-label="Toggle menu">
+        <span class="block w-6 h-0.5 bg-text-main rounded transition-all"></span>
+        <span class="block w-6 h-0.5 bg-text-main rounded transition-all"></span>
+        <span class="block w-6 h-0.5 bg-text-main rounded transition-all"></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 right-0 bg-white border-b border-border shadow-card px-6 py-4 flex flex-col gap-4">
+      <a href="#features"     class="text-sm font-medium text-text-muted hover:text-primary transition-colors">Features</a>
+      <a href="#how-it-works" class="text-sm font-medium text-text-muted hover:text-primary transition-colors">How It Works</a>
+      <a href="#testimonials" class="text-sm font-medium text-text-muted hover:text-primary transition-colors">Reviews</a>
+      <a href="#pricing"      class="text-sm font-medium text-text-muted hover:text-primary transition-colors">Pricing</a>
+      <a href="#download" class="inline-flex justify-center bg-primary text-gray-900 font-bold text-sm px-5 py-2.5 rounded-xl">Download Free</a>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ HERO -->
+  <section id="hero" class="relative min-h-screen flex items-center overflow-hidden pt-20">
+
+    <!-- Blobs -->
+    <div class="absolute inset-0 pointer-events-none overflow-hidden">
+      <div class="blob-hero absolute w-[560px] h-[560px] rounded-full -top-40 -right-24 opacity-40 animate-blob-drift"
+           style="background:radial-gradient(circle,rgba(255,214,52,0.5) 0%,transparent 70%);filter:blur(72px)"></div>
+      <div class="blob-hero absolute w-[440px] h-[440px] rounded-full -bottom-40 -left-24 opacity-30 animate-blob-drift-rev"
+           style="background:radial-gradient(circle,rgba(99,102,241,0.4) 0%,transparent 70%);filter:blur(72px)"></div>
+      <!-- subtle grid -->
+      <div class="absolute inset-0" style="background-image:linear-gradient(rgba(0,0,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.03) 1px,transparent 1px);background-size:40px 40px"></div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 py-20 relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center w-full">
+
+      <!-- Text -->
+      <div id="hero-text" class="flex flex-col gap-6">
+        <div class="hero-anim inline-flex items-center gap-2 self-start bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse-dot"></span>
+          AI-Powered Finance
+        </div>
+
+        <h1 class="hero-anim text-5xl lg:text-6xl font-black leading-[1.08] tracking-tight text-text-main">
+          Take Control of<br/>
+          <span class="text-primary" style="text-shadow:0 2px 20px rgba(255,214,52,0.3)">Your Future</span>
+        </h1>
+
+        <p class="hero-anim text-lg text-text-muted leading-relaxed max-w-md">
+          Track expenses, uncover AI insights, and achieve your financial goals effortlessly. Your money, fully understood.
+        </p>
+
+        <div class="hero-anim flex flex-wrap gap-3">
+          <a href="#download" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-gray-900 font-bold text-base px-7 py-3.5 rounded-2xl shadow-primary-md hover:shadow-primary-md transition-all duration-200 hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.39-1.32 2.76-2.54 4zm-3.1-17.28c.03 2.46-2.14 4.5-4.5 4.28-.32-2.32 1.98-4.5 4.5-4.28z"/></svg>
+            App Store
+          </a>
+          <a href="#download" class="inline-flex items-center gap-2 bg-white border-2 border-border hover:border-primary text-text-main hover:text-primary font-bold text-base px-7 py-3.5 rounded-2xl transition-all duration-200 hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M3.18 23.76c.38.2.82.2 1.22-.03l11.62-6.57-2.5-2.5L3.18 23.76zm-1.68-19.7v19.4c0 .46.26.86.65 1.07l.11.06 10.86-10.86L2.26 2.99l-.11.06c-.39.21-.65.61-.65 1.01zm19.69 8.46L19.4 10.5l-2.73 2.73 2.73 2.73 1.83-1.04c.52-.3.77-.76.77-1.21-.01-.44-.26-.9-.83-1.19zM4.4.27L16.02 6.84l-2.5 2.5L4.4.27z"/></svg>
+            Google Play
+          </a>
+        </div>
+
+        <div class="hero-anim flex items-center gap-3">
+          <div class="flex">
+            <div class="w-8 h-8 rounded-full bg-primary border-2 border-white flex items-center justify-center text-gray-900 text-xs font-bold -ml-0 shadow-sm">J</div>
+            <div class="w-8 h-8 rounded-full bg-indigo border-2 border-white flex items-center justify-center text-white text-xs font-bold -ml-2 shadow-sm">M</div>
+            <div class="w-8 h-8 rounded-full bg-green border-2 border-white flex items-center justify-center text-white text-xs font-bold -ml-2 shadow-sm">S</div>
+            <div class="w-8 h-8 rounded-full bg-red border-2 border-white flex items-center justify-center text-white text-xs font-bold -ml-2 shadow-sm">R</div>
+          </div>
+          <span class="text-sm text-text-muted">Trusted by <strong class="text-text-main">50,000+</strong> users worldwide</span>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div id="hero-visual" class="flex justify-center items-center relative">
+        <div class="relative">
+          <!-- Glow ring -->
+          <div class="absolute inset-[-24px] rounded-[64px] opacity-40"
+               style="background:radial-gradient(ellipse,rgba(255,214,52,0.35) 0%,transparent 70%);filter:blur(16px)"></div>
+
+          <!-- Phone frame -->
+          <div class="phone-float relative w-[272px] h-[548px] rounded-[40px] bg-gray-900 border-2 border-gray-800 overflow-hidden shadow-2xl" style="box-shadow:0 32px 64px rgba(0,0,0,0.18),0 0 0 1px rgba(0,0,0,0.06)">
+            <!-- Notch -->
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-5 bg-gray-900 rounded-b-2xl z-10"></div>
+            <!-- Screen -->
+            <div class="w-full h-full bg-gray-50 flex flex-col pt-7 px-4 pb-0 gap-2.5 overflow-hidden">
+
+              <!-- Balance card -->
+              <div class="bg-primary rounded-2xl p-4 shrink-0">
+                <div class="text-[10px] font-semibold text-black/50 mb-0.5">Total Balance</div>
+                <div id="phone-balance" class="text-2xl font-black text-gray-900 tracking-tight">$24,562.00</div>
+                <div class="flex justify-between pt-3 mt-1 border-t border-black/10">
+                  <div class="flex items-center gap-1.5">
+                    <div class="w-5 h-5 rounded-full bg-black/10 flex items-center justify-center text-[10px] font-bold text-gray-900">↓</div>
+                    <div><div class="text-[9px] text-black/50 font-semibold">Income</div><div class="text-xs font-bold text-gray-900">$5,240</div></div>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <div class="w-5 h-5 rounded-full bg-black/10 flex items-center justify-center text-[10px] font-bold text-gray-900">↑</div>
+                    <div><div class="text-[9px] text-black/50 font-semibold">Expense</div><div class="text-xs font-bold text-gray-900">$1,850</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Insight pill -->
+              <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-xl px-3 py-2 shrink-0 shadow-sm">
+                <span class="text-base">📈</span>
+                <div><div class="text-[9px] text-text-muted font-semibold">AI Insights</div><div class="text-xs font-bold text-green">+12% Saved</div></div>
+              </div>
+
+              <!-- Transactions -->
+              <div class="flex flex-col gap-1.5 flex-1">
+                <div class="text-[9px] font-bold text-text-dim uppercase tracking-widest mb-0.5">Recent</div>
+                <div class="flex items-center gap-2 bg-white rounded-xl px-2.5 py-2 border border-gray-100">
+                  <span class="text-sm">🍔</span><span class="flex-1 text-[10px] font-semibold text-text-main">Food & Dining</span><span class="text-[10px] font-bold text-red">-$24</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white rounded-xl px-2.5 py-2 border border-gray-100">
+                  <span class="text-sm">🛍️</span><span class="flex-1 text-[10px] font-semibold text-text-main">Shopping</span><span class="text-[10px] font-bold text-red">-$89</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white rounded-xl px-2.5 py-2 border border-gray-100">
+                  <span class="text-sm">💼</span><span class="flex-1 text-[10px] font-semibold text-text-main">Salary</span><span class="text-[10px] font-bold text-green">+$3,200</span>
+                </div>
+              </div>
+
+              <!-- Bottom nav -->
+              <div class="flex justify-around items-center px-2 py-2.5 bg-white border-t border-gray-100 -mx-4 mt-auto">
+                <span class="text-base p-1 bg-yellow-50 rounded-lg">🏠</span>
+                <span class="text-base p-1">👛</span>
+                <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-gray-900 font-bold text-lg -mt-4 shadow-primary-sm">+</div>
+                <span class="text-base p-1">📊</span>
+                <span class="text-base p-1">👤</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating chips -->
+          <div class="fc-sms absolute -left-14 top-[28%] flex items-center gap-2 bg-white border border-border rounded-2xl px-3.5 py-2.5 shadow-card whitespace-nowrap">
+            <span class="text-xl">💬</span>
+            <div><div class="text-[11px] font-bold text-text-main">SMS Detected</div><div class="text-[10px] text-text-muted">Zomato ₹420 debited</div></div>
+          </div>
+          <div class="fc-budget absolute -right-12 bottom-[22%] flex items-center gap-2 bg-white border border-border rounded-2xl px-3.5 py-2.5 shadow-card whitespace-nowrap">
+            <span class="text-xl">🎯</span>
+            <div><div class="text-[11px] font-bold text-text-main">Budget Alert</div><div class="text-[10px] text-text-muted">Food 80% used</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-text-dim text-xs z-10">
+      <div class="w-px h-10 animate-scroll-pulse" style="background:linear-gradient(to bottom,transparent,#ffd634)"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ STATS -->
+  <section id="stats" class="py-16 bg-surface-2 border-y border-border">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="sw-reveal flex flex-col gap-1">
+          <div class="stat-num text-4xl font-black text-primary tracking-tight" data-target="50000">0</div>
+          <div class="text-sm text-text-muted font-medium">Active Users</div>
+        </div>
+        <div class="sw-reveal flex flex-col gap-1" data-delay="0.1">
+          <div class="stat-num text-4xl font-black text-primary tracking-tight" data-target="2400000" data-prefix="$">0</div>
+          <div class="text-sm text-text-muted font-medium">Expenses Tracked</div>
+        </div>
+        <div class="sw-reveal flex flex-col gap-1" data-delay="0.2">
+          <div class="stat-num text-4xl font-black text-primary tracking-tight" data-target="98" data-suffix="%">0</div>
+          <div class="text-sm text-text-muted font-medium">Satisfaction Rate</div>
+        </div>
+        <div class="sw-reveal flex flex-col gap-1" data-delay="0.3">
+          <div class="stat-num text-4xl font-black text-primary tracking-tight" data-target="4" data-suffix=".9 ★">0</div>
+          <div class="text-sm text-text-muted font-medium">App Store Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FEATURES -->
+  <section id="features" class="py-28">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="sw-reveal text-center mb-16 flex flex-col items-center gap-4">
+        <span class="inline-flex items-center gap-2 bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Features</span>
+        <h2 class="text-4xl lg:text-5xl font-black leading-tight">Everything you need to<br/><span class="text-primary">master your money</span></h2>
+        <p class="text-text-muted max-w-lg text-lg">From automatic SMS tracking to AI-driven insights — SpendWise does the heavy lifting so you don't have to.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+
+        <!-- Card 1 — large -->
+        <div class="sw-reveal md:col-span-2 bg-white border border-border rounded-3xl p-8 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col gap-4">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:rgba(255,214,52,0.15);border:1px solid rgba(255,214,52,0.3)">
+            <svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-main">Smart Dashboard</h3>
+          <p class="text-text-muted leading-relaxed">Get a complete financial snapshot at a glance — balance, income, expenses, and AI-curated insights on one screen.</p>
+          <div class="mt-2 bg-primary rounded-2xl p-5 max-w-xs">
+            <div class="text-[10px] font-semibold text-black/50 mb-1">Total Balance</div>
+            <div class="text-2xl font-black text-gray-900 mb-3">$24,562.00</div>
+            <div class="flex justify-between pt-3 border-t border-black/10">
+              <span class="text-xs font-bold text-gray-900">↓ $5,240 <span class="font-normal text-black/50">Income</span></span>
+              <span class="text-xs font-bold text-gray-900">↑ $1,850 <span class="font-normal text-black/50">Expense</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="sw-reveal bg-white border border-border rounded-3xl p-8 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col gap-4" data-delay="0.1">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25)">
+            <svg class="w-6 h-6 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-main">Auto SMS Tracking</h3>
+          <p class="text-text-muted leading-relaxed">SpendWise reads your bank SMS alerts and auto-logs transactions — zero manual entry needed.</p>
+          <span class="self-start bg-green-50 border border-green-200 text-green-700 text-xs font-semibold px-3 py-1 rounded-full">UPI • Bank • Cards</span>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="sw-reveal bg-white border border-border rounded-3xl p-8 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col gap-4" data-delay="0.1">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.25)">
+            <svg class="w-6 h-6 text-indigo-500" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm7 12H7v-2h5v2zm5-4H7v-2h10v2zm0-4H7V5h10v2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-main">AI Spending Insights</h3>
+          <p class="text-text-muted leading-relaxed">Intelligent algorithms analyze your spending patterns and surface personalized savings every week.</p>
+          <span class="self-start bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold px-3 py-1 rounded-full">+12% avg savings</span>
+        </div>
+
+        <!-- Card 4 — budget bars -->
+        <div class="sw-reveal bg-white border border-border rounded-3xl p-8 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col gap-4" data-delay="0.2">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25)">
+            <svg class="w-6 h-6 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-main">Budget Management</h3>
+          <p class="text-text-muted leading-relaxed">Set smart spending limits per category and get real-time alerts before you overspend.</p>
+          <div class="flex flex-col gap-2.5 mt-1" id="budget-bars-el">
+            <div class="flex items-center gap-2 text-xs text-text-muted"><span class="w-20 font-medium">Food</span><div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="bbar-fill h-full rounded-full bg-red-500" style="width:0%"  data-w="80%"></div></div><span class="w-8 text-right font-semibold text-red-500">80%</span></div>
+            <div class="flex items-center gap-2 text-xs text-text-muted"><span class="w-20 font-medium">Shopping</span><div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="bbar-fill h-full rounded-full bg-blue-500" style="width:0%"   data-w="45%"></div></div><span class="w-8 text-right font-semibold text-blue-500">45%</span></div>
+            <div class="flex items-center gap-2 text-xs text-text-muted"><span class="w-20 font-medium">Entertain</span><div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="bbar-fill h-full rounded-full bg-primary" style="width:0%"     data-w="60%"></div></div><span class="w-8 text-right font-semibold text-yellow-600">60%</span></div>
+          </div>
+        </div>
+
+        <!-- Card 5 — chart — large -->
+        <div class="sw-reveal md:col-span-2 bg-white border border-border rounded-3xl p-8 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col gap-4" data-delay="0.15">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:rgba(8,145,178,0.12);border:1px solid rgba(8,145,178,0.25)">
+            <svg class="w-6 h-6 text-cyan-600" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4zm2.5 2.1h-15V5h15v14.1zm0-16.1h-15c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-text-main">Deep Analytics & Reports</h3>
+          <p class="text-text-muted leading-relaxed">Weekly and monthly reports with charts, spending trends, category breakdowns, and exportable data.</p>
+          <div id="mini-chart-el" class="mt-2">
+            <div class="flex items-end gap-2 h-20 border-b border-gray-100 pb-1">
+              <div class="flex-1 cbar-light rounded-t-lg bg-gray-100 transition-all" data-h="40%" style="height:0"></div>
+              <div class="flex-1 cbar-light rounded-t-lg bg-gray-100 transition-all" data-h="60%" style="height:0"></div>
+              <div class="flex-1 cbar-light rounded-t-lg bg-gray-100 transition-all" data-h="35%" style="height:0"></div>
+              <div class="flex-1 cbar-light rounded-t-lg bg-primary transition-all"   data-h="85%" style="height:0"></div>
+              <div class="flex-1 cbar-light rounded-t-lg bg-gray-100 transition-all" data-h="50%" style="height:0"></div>
+            </div>
+            <div class="flex gap-2 pt-1.5 text-[10px] text-text-muted font-medium">
+              <span class="flex-1 text-center">W1</span><span class="flex-1 text-center">W2</span><span class="flex-1 text-center">W3</span>
+              <span class="flex-1 text-center font-bold text-primary">W4</span><span class="flex-1 text-center">W5</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ HOW IT WORKS -->
+  <section id="how-it-works" class="py-28 bg-surface-2 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none flex items-center justify-center">
+      <div class="w-[500px] h-[500px] rounded-full opacity-30" style="background:radial-gradient(circle,rgba(255,214,52,0.25) 0%,transparent 70%);filter:blur(60px)"></div>
+    </div>
+    <div class="max-w-3xl mx-auto px-6 relative z-10">
+      <div class="sw-reveal text-center mb-16 flex flex-col items-center gap-4">
+        <span class="inline-flex items-center gap-2 bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">How It Works</span>
+        <h2 class="text-4xl lg:text-5xl font-black leading-tight">Up and running in<br/><span class="text-primary">3 simple steps</span></h2>
+      </div>
+
+      <div class="relative flex flex-col">
+        <!-- Connecting line -->
+        <div id="steps-line" class="absolute left-7 top-7 bottom-7 w-0.5 origin-top scale-y-0"
+             style="background:linear-gradient(to bottom,#ffd634,#6366f1,transparent)"></div>
+
+        <!-- Step 1 -->
+        <div class="sw-reveal step-item flex gap-8 py-8">
+          <div class="relative shrink-0 w-14 h-14 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary font-black text-sm z-10" style="box-shadow:0 0 20px rgba(255,214,52,0.3)">01</div>
+          <div class="pt-3">
+            <div class="w-10 h-10 rounded-xl bg-yellow-50 border border-yellow-200 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5 text-yellow-600" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-text-main mb-2">Create Your Account</h3>
+            <p class="text-text-muted leading-relaxed">Sign up in seconds. Secure biometric authentication keeps your data safe from day one.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="sw-reveal step-item flex gap-8 py-8" data-delay="0.15">
+          <div class="relative shrink-0 w-14 h-14 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary font-black text-sm z-10" style="box-shadow:0 0 20px rgba(255,214,52,0.3)">02</div>
+          <div class="pt-3">
+            <div class="w-10 h-10 rounded-xl bg-green-50 border border-green-200 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5 text-green-600" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-text-main mb-2">Grant SMS Access</h3>
+            <p class="text-text-muted leading-relaxed">Let SpendWise read your bank messages — it auto-imports every transaction so you never miss one.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="sw-reveal step-item flex gap-8 py-8" data-delay="0.3">
+          <div class="relative shrink-0 w-14 h-14 rounded-full bg-white border-2 border-primary flex items-center justify-center text-primary font-black text-sm z-10" style="box-shadow:0 0 20px rgba(255,214,52,0.3)">03</div>
+          <div class="pt-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-center mb-3">
+              <svg class="w-5 h-5 text-indigo-500" viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/></svg>
+            </div>
+            <h3 class="text-xl font-bold text-text-main mb-2">Watch AI Work for You</h3>
+            <p class="text-text-muted leading-relaxed">Receive personalized insights, budget alerts, and savings recommendations — completely automated.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ TESTIMONIALS -->
+  <section id="testimonials" class="py-28 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="sw-reveal text-center mb-14 flex flex-col items-center gap-4">
+        <span class="inline-flex items-center gap-2 bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Reviews</span>
+        <h2 class="text-4xl lg:text-5xl font-black leading-tight">Loved by people who<br/><span class="text-primary">value their money</span></h2>
+      </div>
+    </div>
+    <div class="overflow-hidden">
+      <div class="flex gap-5 animate-marquee w-max hover:[animation-play-state:paused]">
+        <!-- set 1 -->
+        <div class="w-80 shrink-0 bg-white border border-border rounded-3xl p-7 flex flex-col gap-3 hover:border-yellow-300 transition-colors"><div class="text-primary text-sm tracking-widest">★★★★★</div><p class="text-text-muted text-sm leading-relaxed flex-1">"SpendWise completely changed how I manage money. The SMS tracking feature is pure magic — zero manual entry."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-gray-900 text-xs font-black">R</div><div><div class="text-sm font-bold text-text-main">Rahul M.</div><div class="text-xs text-text-muted">Software Engineer</div></div></div></div>
+        <div class="w-80 shrink-0 bg-white border border-border rounded-3xl p-7 flex flex-col gap-3 hover:border-yellow-300 transition-colors"><div class="text-primary text-sm tracking-widest">★★★★★</div><p class="text-text-muted text-sm leading-relaxed flex-1">"The AI insights are genuinely useful. It caught I was spending 40% more on food and suggested smart alternatives."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-indigo flex items-center justify-center text-white text-xs font-black">S</div><div><div class="text-sm font-bold text-text-main">Sneha K.</div><div class="text-xs text-text-muted">Product Manager</div></div></div></div>
+        <div class="w-80 shrink-0 bg-gradient-to-br from-yellow-50 to-white border border-yellow-300 rounded-3xl p-7 flex flex-col gap-3"><div class="text-primary text-sm tracking-widest">★★★★★</div><p class="text-text-muted text-sm leading-relaxed flex-1">"I saved ₹18,000 in three months following SpendWise's budget recommendations. Best financial decision I've made."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-green flex items-center justify-center text-white text-xs font-black">A</div><div><div class="text-sm font-bold text-text-main">Arjun V.</div><div class="text-xs text-text-muted">Freelance Designer</div></div></div></div>
+        <div class="w-80 shrink-0 bg-white border border-border rounded-3xl p-7 flex flex-col gap-3 hover:border-yellow-300 transition-colors"><div class="text-primary text-sm tracking-widest">★★★★★</div><p class="text-text-muted text-sm leading-relaxed flex-1">"Beautiful UI, intuitive, and the light mode is gorgeous. Love that all my data stays on-device with biometric lock."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-red flex items-center justify-center text-white text-xs font-black">P</div><div><div class="text-sm font-bold text-text-main">Priya N.</div><div class="text-xs text-text-muted">UX Designer</div></div></div></div>
+        <div class="w-80 shrink-0 bg-white border border-border rounded-3xl p-7 flex flex-col gap-3 hover:border-yellow-300 transition-colors"><div class="text-primary text-sm tracking-widest">★★★★☆</div><p class="text-text-muted text-sm leading-relaxed flex-1">"Finally an expense tracker that automates the boring parts. The UPI transaction detection is incredibly accurate."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-yellow-400 flex items-center justify-center text-gray-900 text-xs font-black">K</div><div><div class="text-sm font-bold text-text-main">Kartik S.</div><div class="text-xs text-text-muted">Startup Founder</div></div></div></div>
+        <!-- set 2 (duplicate for seamless loop) -->
+        <div class="w-80 shrink-0 bg-white border border-border rounded-3xl p-7 flex flex-col gap-3 hover:border-yellow-300 transition-colors"><div class="text-primary text-sm tracking-widest">★★★★★</div><p class="text-text-muted text-sm leading-relaxed flex-1">"SpendWise completely changed how I manage money. The SMS tracking feature is pure magic — zero manual entry."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-gray-900 text-xs font-black">R</div><div><div class="text-sm font-bold text-text-main">Rahul M.</div><div class="text-xs text-text-muted">Software Engineer</div></div></div></div>
+        <div class="w-80 shrink-0 bg-white border border-border rounded-3xl p-7 flex flex-col gap-3 hover:border-yellow-300 transition-colors"><div class="text-primary text-sm tracking-widest">★★★★★</div><p class="text-text-muted text-sm leading-relaxed flex-1">"The AI insights are genuinely useful. It caught I was spending 40% more on food and suggested smart alternatives."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-indigo flex items-center justify-center text-white text-xs font-black">S</div><div><div class="text-sm font-bold text-text-main">Sneha K.</div><div class="text-xs text-text-muted">Product Manager</div></div></div></div>
+        <div class="w-80 shrink-0 bg-white border border-border rounded-3xl p-7 flex flex-col gap-3 hover:border-yellow-300 transition-colors"><div class="text-primary text-sm tracking-widest">★★★★★</div><p class="text-text-muted text-sm leading-relaxed flex-1">"I saved ₹18,000 in three months following SpendWise's budget recommendations. Best financial decision I've made."</p><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-full bg-green flex items-center justify-center text-white text-xs font-black">A</div><div><div class="text-sm font-bold text-text-main">Arjun V.</div><div class="text-xs text-text-muted">Freelance Designer</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ PRICING -->
+  <section id="pricing" class="py-28 bg-surface-2">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="sw-reveal text-center mb-16 flex flex-col items-center gap-4">
+        <span class="inline-flex items-center gap-2 bg-yellow-50 border border-yellow-200 text-yellow-700 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full">Pricing</span>
+        <h2 class="text-4xl lg:text-5xl font-black leading-tight">Simple pricing,<br/><span class="text-primary">no surprises</span></h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+
+        <!-- Free -->
+        <div class="sw-reveal bg-white border border-border rounded-3xl p-9 flex flex-col gap-6 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300">
+          <div><div class="text-sm font-bold text-text-muted mb-2">Free</div><div class="flex items-baseline gap-1"><span class="text-5xl font-black text-text-main">$0</span><span class="text-text-muted text-sm">/forever</span></div></div>
+          <ul class="flex flex-col gap-2.5 text-sm">
+            <li class="text-text-main">✓ Expense &amp; income tracking</li>
+            <li class="text-text-main">✓ Up to 3 budget categories</li>
+            <li class="text-text-main">✓ Monthly reports</li>
+            <li class="text-text-main">✓ SMS transaction detection</li>
+            <li class="text-text-dim line-through">✗ AI insights</li>
+            <li class="text-text-dim line-through">✗ Savings goals</li>
+            <li class="text-text-dim line-through">✗ Data export</li>
+          </ul>
+          <a href="#download" class="mt-auto text-center border-2 border-border hover:border-primary text-text-main hover:text-primary font-bold py-3 rounded-2xl transition-all duration-200">Get Started Free</a>
+        </div>
+
+        <!-- Pro (featured) -->
+        <div class="sw-reveal relative bg-gray-900 border border-gray-700 rounded-3xl p-9 flex flex-col gap-6 hover:-translate-y-2 transition-all duration-300 md:-mt-4 md:mb-4" data-delay="0.15" style="box-shadow:0 0 48px rgba(255,214,52,0.15)">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-gray-900 text-xs font-black px-5 py-1.5 rounded-full whitespace-nowrap">Most Popular</div>
+          <div><div class="text-sm font-bold text-gray-400 mb-2">Pro</div><div class="flex items-baseline gap-1"><span class="text-5xl font-black text-white">$4</span><span class="text-gray-400 text-sm">/month</span></div></div>
+          <ul class="flex flex-col gap-2.5 text-sm">
+            <li class="text-gray-200">✓ Everything in Free</li>
+            <li class="text-gray-200">✓ Unlimited budget categories</li>
+            <li class="text-primary font-semibold">✓ AI spending insights</li>
+            <li class="text-gray-200">✓ Savings goals &amp; tracking</li>
+            <li class="text-gray-200">✓ Advanced analytics</li>
+            <li class="text-gray-200">✓ Data export (CSV, PDF)</li>
+            <li class="text-gray-200">✓ Cloud backup &amp; sync</li>
+          </ul>
+          <a href="#download" class="mt-auto text-center bg-primary hover:bg-primary-dark text-gray-900 font-bold py-3.5 rounded-2xl transition-all duration-200 shadow-primary-sm">Start 14-Day Trial</a>
+        </div>
+
+        <!-- Family -->
+        <div class="sw-reveal bg-white border border-border rounded-3xl p-9 flex flex-col gap-6 hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300" data-delay="0.3">
+          <div><div class="text-sm font-bold text-text-muted mb-2">Family</div><div class="flex items-baseline gap-1"><span class="text-5xl font-black text-text-main">$9</span><span class="text-text-muted text-sm">/month</span></div></div>
+          <ul class="flex flex-col gap-2.5 text-sm">
+            <li class="text-text-main">✓ Everything in Pro</li>
+            <li class="text-text-main">✓ Up to 5 profiles</li>
+            <li class="text-text-main">✓ Shared family budgets</li>
+            <li class="text-text-main">✓ Family spending reports</li>
+            <li class="text-text-main">✓ Individual goal tracking</li>
+            <li class="text-text-main">✓ Dedicated account manager</li>
+          </ul>
+          <a href="#download" class="mt-auto text-center border-2 border-border hover:border-primary text-text-main hover:text-primary font-bold py-3 rounded-2xl transition-all duration-200">Get Family Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ DOWNLOAD CTA -->
+  <section id="download" class="py-28 relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute w-[480px] h-[480px] -top-32 -left-24 rounded-full opacity-40" style="background:radial-gradient(circle,rgba(255,214,52,0.4) 0%,transparent 70%);filter:blur(80px)"></div>
+      <div class="absolute w-[400px] h-[400px] -bottom-24 -right-24 rounded-full opacity-30" style="background:radial-gradient(circle,rgba(99,102,241,0.3) 0%,transparent 70%);filter:blur(80px)"></div>
+    </div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="sw-reveal grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="flex flex-col gap-6">
+          <h2 class="text-4xl lg:text-5xl font-black leading-tight text-text-main">Ready to take<br/><span class="text-primary">control?</span></h2>
+          <p class="text-text-muted text-lg leading-relaxed max-w-md">Join 50,000+ users already making smarter financial decisions with SpendWise. Free to download.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#" class="flex items-center gap-3 bg-gray-900 hover:bg-gray-800 text-white border border-gray-700 rounded-2xl px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.7 9.05 7.4c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.39-1.32 2.76-2.54 4zm-3.1-17.28c.03 2.46-2.14 4.5-4.5 4.28-.32-2.32 1.98-4.5 4.5-4.28z"/></svg>
+              <div><div class="text-[11px] text-gray-400">Download on the</div><div class="text-base font-bold">App Store</div></div>
+            </a>
+            <a href="#" class="flex items-center gap-3 bg-gray-900 hover:bg-gray-800 text-white border border-gray-700 rounded-2xl px-6 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7"><path d="M3.18 23.76c.38.2.82.2 1.22-.03l11.62-6.57-2.5-2.5L3.18 23.76zm-1.68-19.7v19.4c0 .46.26.86.65 1.07l.11.06 10.86-10.86L2.26 2.99l-.11.06c-.39.21-.65.61-.65 1.01zm19.69 8.46L19.4 10.5l-2.73 2.73 2.73 2.73 1.83-1.04c.52-.3.77-.76.77-1.21-.01-.44-.26-.9-.83-1.19zM4.4.27L16.02 6.84l-2.5 2.5L4.4.27z"/></svg>
+              <div><div class="text-[11px] text-gray-400">Get it on</div><div class="text-base font-bold">Google Play</div></div>
+            </a>
+          </div>
+        </div>
+        <div class="flex justify-center lg:justify-end">
+          <div class="bg-white border-2 border-primary/30 rounded-3xl p-8 flex flex-col items-center gap-4 shadow-primary-sm w-52">
+            <div class="w-28 h-28 rounded-xl overflow-hidden" style="background:repeating-conic-gradient(#ffd634 0% 25%,transparent 0% 50%) 0 0/10px 10px;opacity:0.85"></div>
+            <span class="text-sm font-semibold text-text-muted text-center">Scan to download</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FOOTER -->
+  <footer class="bg-surface-2 border-t border-border pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-10 mb-12">
+        <div class="lg:col-span-1 flex flex-col gap-4">
+          <a href="#" class="flex items-center gap-2.5 font-extrabold text-xl tracking-tight text-text-main">
+            <span class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-primary-sm">
+              <svg class="w-5 h-5 text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+            </span>
+            SpendWise
+          </a>
+          <p class="text-text-muted text-sm leading-relaxed">Your AI-powered personal finance companion. Track, analyze, and grow.</p>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-text-dim mb-1">Product</h4>
+          <a href="#features" class="text-sm text-text-muted hover:text-primary transition-colors">Features</a>
+          <a href="#pricing" class="text-sm text-text-muted hover:text-primary transition-colors">Pricing</a>
+          <a href="#how-it-works" class="text-sm text-text-muted hover:text-primary transition-colors">How It Works</a>
+          <a href="#download" class="text-sm text-text-muted hover:text-primary transition-colors">Download</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-text-dim mb-1">Legal</h4>
+          <a href="#" class="text-sm text-text-muted hover:text-primary transition-colors">Privacy Policy</a>
+          <a href="#" class="text-sm text-text-muted hover:text-primary transition-colors">Terms of Service</a>
+          <a href="#" class="text-sm text-text-muted hover:text-primary transition-colors">Data Security</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-text-dim mb-1">Connect</h4>
+          <a href="#" class="text-sm text-text-muted hover:text-primary transition-colors">Twitter / X</a>
+          <a href="#" class="text-sm text-text-muted hover:text-primary transition-colors">Instagram</a>
+          <a href="#" class="text-sm text-text-muted hover:text-primary transition-colors">LinkedIn</a>
+          <a href="#" class="text-sm text-text-muted hover:text-primary transition-colors">Contact Us</a>
+        </div>
+      </div>
+      <div class="border-t border-border pt-6 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-text-dim">
+        <span>© 2025 SpendWise. All rights reserved.</span>
+        <span>Made with ♥ for smart savers</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts: GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+/* ============================================
+   SpendWise Marketing — style.css
+   Tailwind handles layout/colors/spacing.
+   This file covers: scrollbar, nav glass,
+   phone float, marquee pause, cursor glow,
+   and GSAP reveal initial states.
+   ============================================ */
+
+/* Font */
+body { font-family: 'Inter', system-ui, sans-serif; }
+
+/* ── NAV glass on scroll (added by JS) ── */
+#navbar.scrolled {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+}
+
+/* ── Phone float animation ── */
+.phone-float {
+  animation: phoneFloat 3.5s ease-in-out infinite;
+}
+@keyframes phoneFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* ── Floating chips ── */
+.fc-sms {
+  animation: fcFloat1 2.8s ease-in-out infinite;
+}
+.fc-budget {
+  animation: fcFloat2 3.2s ease-in-out infinite;
+}
+@keyframes fcFloat1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes fcFloat2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+
+/* ── Marquee pause on hover (Tailwind group hover doesn't support animation-play-state) ── */
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* ── GSAP reveal initial state ──
+   Elements start invisible; GSAP animates them in.
+   Hero elements are EXCLUDED — they use heroTl directly. */
+.sw-reveal {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f8f9fa; }
+::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #ffd634; }
+
+/* ── Selection ── */
+::selection { background: rgba(255,214,52,0.25); color: #92650a; }
+
+/* ── Smooth scroll (Lenis overrides this; kept as fallback) ── */
+html { scroll-behavior: auto; }
