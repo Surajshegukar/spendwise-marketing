@@ -99,7 +99,9 @@ export default function FinalCTA() {
 
               {/* Chat snippet */}
               <div className="bg-slate-900 rounded-xl p-2.5 flex items-start space-x-1.5 border border-white/5 flex-1 overflow-hidden">
-                <div className="w-4 h-4 rounded-full bg-primary flex items-center justify-center text-[8px] text-dark shrink-0 font-bold">S</div>
+                <span className="w-4 h-4 rounded-full bg-primary flex items-center justify-center shrink-0">
+                  <svg className="w-2.5 h-2.5 text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" /></svg>
+                </span>
                 <div className="flex flex-col text-[7px] text-slate-300">
                   <span className="font-bold text-white">AI Suggestion</span>
                   <p className="mt-0.5 leading-relaxed">

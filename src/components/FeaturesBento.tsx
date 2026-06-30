@@ -2,14 +2,14 @@
 
 import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { 
-  Sparkles, 
-  MessageSquare, 
-  Wallet, 
-  TrendingUp, 
-  Activity, 
-  ArrowUpRight, 
-  ShieldAlert, 
+import {
+  Sparkles,
+  MessageSquare,
+  Wallet,
+  TrendingUp,
+  Activity,
+  ArrowUpRight,
+  ShieldAlert,
   CreditCard,
   Percent,
   Calendar,
@@ -31,7 +31,7 @@ export default function FeaturesBento() {
   return (
     <section id="features" className="py-24 px-6 relative bg-slate-50/60 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        
+
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
           <motion.div
@@ -43,7 +43,7 @@ export default function FeaturesBento() {
             <Wallet className="w-3.5 h-3.5 text-primary" />
             <span className="font-sans font-bold text-[10px] text-dark tracking-wider uppercase">Powerful Features</span>
           </motion.div>
-          
+
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export default function FeaturesBento() {
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-[220px]">
-          
+
           {/* Card 1: Large Dashboard Analytics (6 cols on md, 2 rows height) */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -68,7 +68,7 @@ export default function FeaturesBento() {
             className="md:col-span-8 md:row-span-2 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative"
           >
             <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-primary/5 rounded-full blur-[80px] -z-10" />
-            
+
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
               <div>
                 <span className="font-sans text-[10px] text-gray-muted font-bold tracking-wide uppercase">Interactive Analytics</span>
@@ -87,7 +87,7 @@ export default function FeaturesBento() {
                 <span>Expenses: $3,450.00</span>
                 <span className="text-green-500 font-bold">Net: +$2,750.00</span>
               </div>
-              
+
               {/* Responsive SVG Chart */}
               <div className="w-full h-[120px] pt-4">
                 <svg className="w-full h-full" viewBox="0 0 300 80" preserveAspectRatio="none">
@@ -97,7 +97,7 @@ export default function FeaturesBento() {
                       <stop offset="100%" stopColor="#FFC928" stopOpacity="0.0" />
                     </linearGradient>
                   </defs>
-                  
+
                   {/* Fill */}
                   <motion.path
                     initial={{ pathLength: 0 }}
@@ -107,7 +107,7 @@ export default function FeaturesBento() {
                     d={`M0,80 L${linePoints} L300,80 Z`}
                     fill="url(#chartGradient)"
                   />
-                  
+
                   {/* Stroke */}
                   <motion.path
                     initial={{ pathLength: 0 }}
@@ -160,7 +160,7 @@ export default function FeaturesBento() {
             className="md:col-span-4 md:row-span-2 glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden relative bg-slate-900 text-white"
           >
             <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-primary/10 to-transparent -z-10" />
-            
+
             <div className="flex flex-col">
               <span className="font-sans text-[10px] text-primary font-bold tracking-wide uppercase">Interactive Planner</span>
               <h3 className="font-display font-bold text-xl text-white mt-1">Smart Budget Planner</h3>
@@ -170,12 +170,12 @@ export default function FeaturesBento() {
             </div>
 
             {/* Interactive Slider Widget */}
-            <div className="my-6 bg-slate-800/50 rounded-2xl p-4 border border-white/5 flex flex-col space-y-4">
+            <div className="my-6 bg-slate-800 rounded-2xl p-4 border border-white/5 flex flex-col space-y-4">
               <div className="flex justify-between items-center text-xs">
-                <span className="font-bold text-slate-300">Savings Rate</span>
+                <span className="font-bold text-white">Savings Rate</span>
                 <span className="font-display font-black text-primary text-base">{savingsRate}%</span>
               </div>
-              
+
               <input
                 type="range"
                 min="10"
@@ -187,11 +187,11 @@ export default function FeaturesBento() {
               />
 
               <div className="space-y-2 pt-2 border-t border-slate-700/50">
-                <div className="flex justify-between text-[11px] text-slate-400">
+                <div className="flex justify-between text-[11px] text-white">
                   <span>Monthly Savings:</span>
                   <span className="font-bold text-white">${monthlySavings.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-[11px] text-slate-400">
+                <div className="flex justify-between text-[11px] text-white">
                   <span>Yearly Savings:</span>
                   <span className="font-bold text-green-400">${yearlySavings.toLocaleString()}</span>
                 </div>
@@ -218,7 +218,7 @@ export default function FeaturesBento() {
               </div>
               <span className="font-display font-bold text-[15px] text-dark">Auto SMS Tracking</span>
             </div>
-            
+
             {/* Simulation of SMS popup */}
             <div className="bg-slate-100/70 border border-slate-200/50 rounded-xl p-2.5 my-2 flex flex-col space-y-1">
               <div className="flex justify-between items-center">
@@ -317,7 +317,7 @@ export default function FeaturesBento() {
               Monitor your credit health score details with automated monthly checkups.
             </span>
           </motion.div>
-          
+
         </div>
       </div>
     </section>

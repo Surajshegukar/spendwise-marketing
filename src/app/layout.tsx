@@ -19,11 +19,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://spendwise.ai"),
-  title: "SpendWise — Your AI Personal Finance Assistant",
+  title: "SpendWise - Your AI Personal Finance Assistant",
   description: "Track expenses, analyze spending, manage budgets, and master your personal finance with the premium AI-powered assistant trusted by thousands. SpendWise is the future of wealth management.",
   keywords: ["personal finance", "AI finance assistant", "spendwise", "budget tracker", "expense manager", "smart finance", "fintech landing page"],
   openGraph: {
-    title: "SpendWise — Your AI Personal Finance Assistant",
+    title: "SpendWise - Your AI Personal Finance Assistant",
     description: "Track expenses, analyze spending, manage budgets, and master your personal finance with the premium AI-powered assistant trusted by thousands.",
     url: "https://spendwise.ai",
     siteName: "SpendWise",
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SpendWise — Your AI Personal Finance Assistant",
+    title: "SpendWise - Your AI Personal Finance Assistant",
     description: "Track expenses, analyze spending, manage budgets, and master your personal finance with the premium AI-powered assistant.",
     images: ["/og-image.png"],
   },

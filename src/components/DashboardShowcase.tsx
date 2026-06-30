@@ -68,7 +68,9 @@ export default function DashboardShowcase() {
               {/* Sidebar */}
               <div className="w-16 sm:w-44 border-r border-slate-900 p-4 flex flex-col space-y-6 bg-slate-950 shrink-0">
                 <div className="flex items-center space-x-1.5">
-                  <div className="w-6 h-6 rounded bg-primary flex items-center justify-center font-display font-black text-xs text-dark shrink-0">W</div>
+                  <span className="w-6 h-6 rounded-lg bg-primary flex items-center justify-center shadow-primary-sm shrink-0">
+                    <svg className="w-3.5 h-3.5 text-gray-900" viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1c0 1.1-.9 2-2 2H5c-1.11 0-2-.9-2-2V5c0-1.1.89-2 2-2h14c1.1 0 2 .9 2 2v1h-9c-1.11 0-2 .9-2 2v8c0 1.1.89 2 2 2h9zm-9-2h10V8H12v8zm4-2.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" /></svg>
+                  </span>
                   <span className="font-display font-bold text-xs text-white hidden sm:block">SpendWise</span>
                 </div>
                 
