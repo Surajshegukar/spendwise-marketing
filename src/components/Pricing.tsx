@@ -138,12 +138,12 @@ export default function Pricing() {
 
                 <div className="flex items-baseline space-x-1.5">
                   <span className="font-display font-extrabold text-4xl sm:text-5xl">{plan.price}</span>
-                  <span className={`font-sans text-xs font-semibold ${plan.popular ? "text-slate-400" : "text-gray-muted"}`}>
+                  <span className={`font-sans text-xs font-semibold ${plan.popular ? "text-white" : "text-gray-muted"}`}>
                     / month {billingPeriod === "yearly" && "billed annually"}
                   </span>
                 </div>
 
-                <p className={`font-sans text-xs ${plan.popular ? "text-slate-400" : "text-gray-muted"} leading-normal`}>
+                <p className={`font-sans text-xs ${plan.popular ? "text-white" : "text-gray-muted"} leading-normal`}>
                   {plan.desc}
                 </p>
               </div>
@@ -154,7 +154,7 @@ export default function Pricing() {
                   {plan.features.map((feat, fidx) => (
                     <li key={fidx} className="flex items-start space-x-3 text-xs leading-normal">
                       <Check className="w-4.5 h-4.5 text-primary shrink-0 mt-0.5" />
-                      <span className={plan.popular ? "text-slate-300" : "text-slate-600"}>{feat}</span>
+                      <span className={plan.popular ? "text-white" : "text-slate-600"}>{feat}</span>
                     </li>
                   ))}
                 </ul>
